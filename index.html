@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>¡Feliz 22! 🎉</title>
+  <style>
+    :root {
+      --bg: #0f172a;           /* slate-900 */
+      --card: #111827;         /* gray-900 */
+      --muted: #94a3b8;        /* slate-400 */
+      --text: #e5e7eb;         /* gray-200 */
+      --accent: #a78bfa;       /* violet-400 */
+      --accent-2: #22d3ee;     /* cyan-400 */
+      --btn: #7c3aed;          /* violet-600 */
+      --btn-hover: #6d28d9;    /* violet-700 */
+      --ring: rgba(167,139,250,.35);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(124,58,237,.15), transparent 60%),
+        radial-gradient(1000px 500px at 110% 10%, rgba(34,211,238,.15), transparent 60%),
+        var(--bg);
+      display: grid;
+      place-items: center;
+      padding: 32px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1000px;
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35), 0 0 0 8px rgba(255,255,255,.02) inset;
+      padding: 28px;
+      backdrop-filter: blur(8px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Confeti sutil */
+    .confetti { pointer-events: none; position: absolute; inset: 0; overflow: hidden; }
+    .confetti span {
+      position: absolute;
+      width: 8px; height: 14px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+      border-radius: 2px;
+      opacity: .75;
+      animation: fall linear infinite;
+      transform: rotate(15deg);
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(360deg); opacity: .9; }
+    }
+
+    header { text-align: center; padding: 12px 12px 24px; }
+    h1 { font-size: clamp(28px, 4vw, 44px); margin: 0 0 8px; letter-spacing: .5px; }
+    .subtitle { color: var(--muted); font-size: clamp(14px, 2.2vw, 18px); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: rgba(17,24,39,.65);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 6px 18px rgba(0,0,0,.35);
+    }
+
+    .hero {
+      display: grid; place-items: center; text-align: center;
+      min-height: 220px;
+      background:
+        radial-gradient(60% 120% at 50% 0%, rgba(167,139,250,.25), transparent 60%),
+        radial-gradient(80% 140% at 100% 0%, rgba(34,211,238,.22), transparent 60%),
+        rgba(2,6,23,.6);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 20px;
+      padding: 24px;
+    }
+    .hero .big {
+      font-size: clamp(48px, 12vw, 120px);
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: -1px;
+      background: linear-gradient(90deg, #fff, #c4b5fd, #67e8f9);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      text-shadow: 0 6px 24px rgba(167,139,250,.25);
+    }
+
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 12px; }
+    .btn {
+      appearance: none; border: 0; cursor: pointer;
+      background: var(--btn); color: white;
+      padding: 12px 16px; border-radius: 999px; font-weight: 600; font-size: 15px;
+      transition: transform .08s ease, box-shadow .2s ease, background .2s ease;
+      box-shadow: 0 8px 18px rgba(124,58,237,.35);
+      text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn:hover { background: var(--btn-hover); transform: translateY(-1px); }
+    .btn:focus { outline: 4px solid var(--ring); outline-offset: 2px; }
+    .btn.secondary { background: rgba(2,6,23,.6); border: 1px solid rgba(255,255,255,.08); box-shadow: none; color: var(--text); }
+
+    .pdf-wrap { display: grid; gap: 12px; }
+
+    .preview {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.08);
+      box-shadow: 0 6px 24px rgba(0,0,0,.35);
+      background: #0b1020;
+      aspect-ratio: 4 / 5; /* mantiene proporción vertical como una carta */
+    }
+
+    .preview iframe, .preview embed, .preview object {
+      position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+    }
+
+    .note { color: var(--muted); font-size: 14px; }
+
+    footer { text-align: center; margin-top: 18px; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="confetti" aria-hidden="true"></div>
+
+    <header>
+      <h1>¡Feliz 22 cumpleaños! 🎂✨</h1>
+      <p class="subtitle">Te preparé una carta especial en PDF. Puedes leerla aquí mismo y descargarla cuando quieras.</p>
+    </header>
+
+    <div class="grid">
+      <section class="card pdf-wrap">
+        <h2 style="margin:8px 8px 0; font-size:20px;">Tu carta ❤️</h2>
+        <div class="preview" role="region" aria-label="Previsualización del PDF">
+          <!-- Reemplaza "carta.pdf" por el nombre real de tu archivo -->
+          <iframe src="CARLA - CUMPLEAÑOS 22.pdf#zoom=page-width&view=FitH" title="Vista previa del PDF">
+          </iframe>
+        </div>
+        <div class="actions">
+          <a class="btn" href="CARLA - CUMPLEAÑOS 22.pdf" download>
+            ⬇️ Descargar PDF
+          </a>
+          <a class="btn secondary" href="CARLA - CUMPLEAÑOS 22.pdf" target="_blank" rel="noopener">
+            🔎 Abrir en pestaña nueva
+          </a>
+        </div>
+        <p class="note">Si no ves la vista previa, prueba el botón “Abrir en pestaña nueva”. Algunos navegadores bloquean la previsualización integrada.</p>
+      </section>
+
+      <aside class="card">
+        <div class="hero">
+          <div>
+            <div class="big">22</div>
+            <p class="subtitle" style="margin-top:8px;">Por muchos años más de risas, aventuras y amor 💜</p>
+            <div class="actions">
+              <button class="btn" onclick="window.print()">🖨️ Imprimir esta página</button>
+            </div>
+          </div>
+        </div>
+        <div style="padding:16px 6px 6px;">
+          <h3 style="margin:0 0 10px;">Dedicatoria</h3>
+          <p style="margin: 0; color: var(--muted); line-height:1.6;">
+            Hoy celebramos tus 22: un capítulo nuevo, lleno de sueños por cumplir.
+            Gracias por existir y por hacer más bonito el mundo que compartimos. 🥂
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      Hecho con cariño — <span aria-label="confeti">🎉</span>
+    </footer>
+  </div>
+
+  <script>
+    // Genera confeti ligero (sin librerías externas)
+    (function makeConfetti() {
+      const root = document.querySelector('.confetti');
+      const pieces = 36; // ajusta cantidad si quieres más/menos
+      const W = root.clientWidth || window.innerWidth;
+      for (let i = 0; i < pieces; i++) {
+        const s = document.createElement('span');
+        const left = Math.random() * W;
+        const delay = Math.random() * 4; // escalonado
+        const dur = 4 + Math.random() * 5; // 4–9s
+        const scale = 0.7 + Math.random() * 1.1;
+        s.style.left = left + 'px';
+        s.style.top = (-20 - Math.random() * 60) + 'px';
+        s.style.animationDuration = dur + 's';
+        s.style.animationDelay = delay + 's';
+        s.style.transform = `scale(${scale}) rotate(${Math.random()*360}deg)`;
+        root.appendChild(s);
+      }
+    })();
+  </script>
+</body>
+</html>
